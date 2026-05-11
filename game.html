@@ -1,0 +1,74 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just a Normal Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f0f0f;
+            color: #ccc;
+            text-align: center;
+            padding: 50px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 { color: #666; }
+        .message {
+            margin-top: 50px;
+            padding: 30px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            max-width: 600px;
+            display: none;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+        .hint {
+            margin-top: 30px;
+            color: #555;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to my page</h1>
+    <p>Everything is fine. Just a normal website.</p>
+    
+    <div class="hint" onclick="revealMessage()">
+        Click here if you're really my friend →
+    </div>
+
+    <div id="hiddenMessage" class="message">
+        <strong>Enough is enough.</strong><br><br>
+        I'm not visiting anyone anytime soon.<br>
+        My energy is depleted.<br><br>
+        But if you want to visit me...<br>
+        <strong>It's kawa ❤️</strong>
+    </div>
+
+    <script>
+        function revealMessage() {
+            const msg = document.getElementById('hiddenMessage');
+            msg.style.display = msg.style.display === 'block' ? 'none' : 'block';
+            
+            // Easter egg: Konami code hint in console
+            console.log("%cYou found the hidden message. Enough is enough. No more forced visits.", 
+                "color: #d4af37; font-size: 14px;");
+        }
+
+        // Bonus: Press 'E' key to reveal
+        document.addEventListener('keydown', function(e) {
+            if (e.key.toLowerCase() === 'e') {
+                revealMessage();
+            }
+        });
+    </script>
+</body>
+</html>
